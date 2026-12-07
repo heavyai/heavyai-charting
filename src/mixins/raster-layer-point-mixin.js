@@ -290,20 +290,22 @@ export default function rasterLayerPointMixin(_layer) {
         typeof color === "object" &&
         (color.type === "quantitative" || color.type === "ordinal")
       ) {
+        const usesFullColorHashing =
+          color.type === "ordinal" && color.fullColorHashing
+
         transforms.push({
           type: "project",
-          expr:
-            color.type === "ordinal" && color.fullColorHashing
-              ? buildHashedColor(
-                  color.field,
-                  color.range,
-                  color.palette.val.length,
-                  color.customColors
-                )
-              : color.field,
+          expr: usesFullColorHashing
+            ? buildHashedColor(
+                color.field,
+                color.range,
+                color.palette.val.length,
+                color.customColors
+              )
+            : color.field,
           as: isDataExport ? snakeCase(color.field) : "color"
         })
-        if (!isDataExport) {
+        if (!isDataExport && usesFullColorHashing) {
           transforms.push({
             type: "project",
             expr: color.field,
