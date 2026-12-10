@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 name: charting
 
 # Replaces the legacy Jenkins charting job.
@@ -56,6 +59,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check license headers
+        run: npm run license:check
 
       - name: Check formatting and lint
         run: npm run format:check:silent && npm run lint
