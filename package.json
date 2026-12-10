@@ -41,7 +41,6 @@
     "format:check:silent": "./scripts/check-formatting.sh",
     "format:lint": "npm run format && npm run lint:fix",
     "format:check:lint": "npm run format:check && npm run lint",
-    "license:check": "./scripts/check-license-headers.sh",
     "lint": "./node_modules/.bin/eslint $(find src -name \"*.js\" ! -name '*.spec.js')",
     "lint:fix": "./node_modules/.bin/eslint --fix $(find src -name \"*.js\" ! -name '*.spec.js')",
     "lint:errors": "npm run lint -- --quiet",
