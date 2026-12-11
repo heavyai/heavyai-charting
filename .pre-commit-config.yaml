@@ -24,6 +24,8 @@ repos:
     hooks:
       - id: verify-copyright
         args: [--fix, --spdx]
+        # This hook inserts "#" comments into HTML. The Elixir (.exs)
+        # Selenium example suite is also outside this CI migration's scope.
         files: |
           (?x)
             [.](css|js|scss|sh|yaml|yml)$
