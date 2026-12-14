@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+version: 2
+
+# Routine updates are weekly; security PRs are advisory-driven.
+multi-ecosystem-groups:
+  weekly-dependencies:
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: "America/Denver"
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "chore(deps)"
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: weekly-dependencies
+    # Keep routine major upgrades separate without blocking security fixes.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: weekly-dependencies
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
