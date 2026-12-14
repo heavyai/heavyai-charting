@@ -113,7 +113,7 @@
     "eslint-plugin-import": "^2.8.0",
     "expose-loader": "^5.0.0",
     "http-server": "^0.11.2",
-    "jsdom": "^11.7.0",
+    "jsdom": "^31.3.0",
     "lodash": "^4.17.21",
     "mini-css-extract-plugin": "^2.9.2",
     "mocha": "^9.2.2",
