@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# License-header enforcement via pre-commit + rapidsai/pre-commit-hooks.
+#
+# Install locally with:
+#     pip install pre-commit && pre-commit install
+#
+# Force-check SPDX headers on all matching, non-excluded files:
+#     RAPIDS_COPYRIGHT_FORCE_SPDX=1 pre-commit run verify-copyright --all-files
+
+exclude: |
+  (?x)^(
+    node_modules/|
+    dist/|
+    build/|
+    src/mixins/d3[.]box[.]js$|
+    src/utils/mapbox-ported-functions[.]js$
+  )
+
+repos:
+  - repo: https://github.com/rapidsai/pre-commit-hooks
+    rev: v1.5.1
+    hooks:
+      - id: verify-copyright
+        args: [--fix, --spdx]
+        # This hook inserts "#" comments into HTML. The Elixir (.exs)
+        # Selenium example suite is also outside this CI migration's scope.
+        files: |
+          (?x)
+            [.](css|js|scss|sh|yaml|yml)$
