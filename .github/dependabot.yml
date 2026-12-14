@@ -20,7 +20,7 @@ updates:
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: weekly-dependencies
-    # Keep routine major upgrades separate without blocking security fixes.
+    # Open routine major upgrades manually; security updates are unaffected.
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -33,9 +33,7 @@ updates:
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: weekly-dependencies
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+    # Allow major bumps so references such as @v4 can move to @v5.
     groups:
       actions-security:
         applies-to: security-updates
